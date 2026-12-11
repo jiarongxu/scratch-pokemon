@@ -18,17 +18,23 @@ export const SkillEffect: React.FC<SkillEffectProps> = ({
   rows,
   skillLabel,
 }) => {
-  const fromX = ((from.x + 0.5) / cols) * 100;
-  const fromY = ((from.y + 0.5) / rows) * 100;
-  const toX = ((to.x + 0.5) / cols) * 100;
-  const toY = ((to.y + 0.5) / rows) * 100;
-
-  // Angle in degrees from caster to target (in grid coordinates where cells are 1:1 squares)
+  // Direction vector from caster to target (cells are 1:1 squares)
   const dx = to.x - from.x;
   const dy = to.y - from.y;
-  const hasBeam = dx !== 0 || dy !== 0;
-  const angleDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
   const distCells = Math.hypot(dx, dy);
+  const hasBeam = distCells > 0.05;
+  const angleDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
+
+  // Start the beam slightly in front of the Pokémon (0.32 tile forward) so it shoots outward
+  const ux = hasBeam ? dx / distCells : 1;
+  const uy = hasBeam ? dy / distCells : 0;
+  const startOffset = Math.min(0.32, distCells * 0.35);
+  const beamStartX = ((from.x + 0.5 + ux * startOffset) / cols) * 100;
+  const beamStartY = ((from.y + 0.5 + uy * startOffset) / rows) * 100;
+  const beamLenCells = Math.max(0.4, distCells - startOffset);
+
+  const toX = ((to.x + 0.5) / cols) * 100;
+  const toY = ((to.y + 0.5) / rows) * 100;
 
   return (
     <div className={`skill-fx-root fx-${pokemon}`} aria-hidden="true">
@@ -40,14 +46,14 @@ export const SkillEffect: React.FC<SkillEffectProps> = ({
         <span>{skillLabel}</span>
       </div>
 
-      {/* Beam / Projectile from Pokemon to Target */}
+      {/* Beam / Projectile shooting outward from in front of the Pokémon */}
       {hasBeam && (
         <div
           className="skill-beam-anchor"
           style={{
-            left: `${fromX}%`,
-            top: `${fromY}%`,
-            width: `${(distCells / cols) * 100}%`,
+            left: `${beamStartX}%`,
+            top: `${beamStartY}%`,
+            width: `${(beamLenCells / cols) * 100}%`,
             transform: `translateY(-50%) rotate(${angleDeg}deg)`,
           }}
         >

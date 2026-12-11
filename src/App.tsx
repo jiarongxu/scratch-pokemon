@@ -433,6 +433,24 @@ export default function App() {
           if (wantedTile === 'crystal') skillMsg = t.msgCrystalBloomed;
         }
 
+        const dirVec: GridPos =
+          facing === 'right'
+            ? { x: 1, y: 0 }
+            : facing === 'left'
+            ? { x: -1, y: 0 }
+            : facing === 'up'
+            ? { x: 0, y: -1 }
+            : { x: 0, y: 1 };
+
+        // Always shoot outward in facing direction even if no interactive target is adjacent
+        const fallbackX = Math.max(0, Math.min(level.cols - 1, pos.x + dirVec.x * 2));
+        const fallbackY = Math.max(0, Math.min(level.rows - 1, pos.y + dirVec.y * 2));
+        const visualTarget: GridPos =
+          target ??
+          (fallbackX === pos.x && fallbackY === pos.y
+            ? { x: pos.x + dirVec.x, y: pos.y + dirVec.y }
+            : { x: fallbackX, y: fallbackY });
+
         setRuntime({
           pos: { ...pos },
           facing,
@@ -440,7 +458,7 @@ export default function App() {
           resolvedTiles: Array.from(resolvedTiles),
           gatesOpen,
           actionAnim: 'skill',
-          skillTarget: target ?? { ...pos },
+          skillTarget: visualTarget,
           status: 'running',
           message: skillMsg,
           activeBlockId: step.blockId,
