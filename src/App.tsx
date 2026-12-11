@@ -237,6 +237,62 @@ export default function App() {
     resetStage();
   };
 
+  const handleMoveBlock = (
+    blockId: string,
+    fromParentId: string | null,
+    toParentId: string | null,
+    toIndex: number
+  ) => {
+    if (runtime.status === 'running') return;
+    updateCurrentBlocks((prev) => {
+      let moved: CodeBlock | null = null;
+
+      // 1. Remove from source list
+      const withoutMoved = prev
+        .map((b) => {
+          if (fromParentId && b.id === fromParentId) {
+            const kids = b.children ?? [];
+            const found = kids.find((c) => c.id === blockId) ?? null;
+            if (found) moved = found;
+            return { ...b, children: kids.filter((c) => c.id !== blockId) };
+          }
+          return b;
+        })
+        .filter((b) => {
+          if (!fromParentId && b.id === blockId) {
+            moved = b;
+            return false;
+          }
+          return true;
+        });
+
+      if (!moved) return prev;
+      const item: CodeBlock = moved;
+
+      // Prevent nesting a repeat block inside a repeat block
+      if (item.type === 'repeat' && toParentId !== null) {
+        return prev;
+      }
+
+      // 2. Insert into destination list at clamped index
+      if (toParentId === null) {
+        const next = [...withoutMoved];
+        const idx = Math.max(0, Math.min(next.length, toIndex));
+        next.splice(idx, 0, item);
+        return next;
+      }
+
+      return withoutMoved.map((b) => {
+        if (b.id !== toParentId) return b;
+        const kids = [...(b.children ?? [])];
+        const idx = Math.max(0, Math.min(kids.length, toIndex));
+        kids.splice(idx, 0, item);
+        return { ...b, children: kids };
+      });
+    });
+    sound.playSnap();
+  };
+
   const handleRun = async () => {
     if (runtime.status === 'running') {
       resetStage();
@@ -690,6 +746,7 @@ export default function App() {
         onAddBlock={handleAddBlock}
         onRemoveBlock={handleRemoveBlock}
         onChangeCount={handleChangeCount}
+        onMoveBlock={handleMoveBlock}
         onClearAll={handleClearAll}
       />
 

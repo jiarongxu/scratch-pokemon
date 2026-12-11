@@ -2025,3 +2025,72 @@ body,
     transform: translateX(-50%) scaleY(1);
   }
 }
+
+/* =========================================================
+   iPad Touch & Mouse Drag-and-Drop Reordering
+   ========================================================= */
+.program-block,
+.repeat-container {
+  touch-action: none;
+  cursor: grab;
+}
+
+.script-strip.is-drag-active,
+.script-strip.is-drag-active * {
+  cursor: grabbing !important;
+}
+
+.drag-grip {
+  opacity: 0.7;
+}
+
+.is-dragging-source {
+  opacity: 0.28;
+  transform: scale(0.95);
+  filter: grayscale(0.3);
+}
+
+.repeat-container.is-drop-hover {
+  background: rgba(245, 158, 11, 0.42);
+  box-shadow: 0 0 0 3px #fef08a;
+}
+
+.drop-indicator {
+  width: 6px;
+  height: 76px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #38bdf8, #facc15);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.95);
+  flex-shrink: 0;
+  animation: dropPulse 0.6s ease-in-out infinite;
+}
+
+.drag-ghost {
+  position: fixed;
+  z-index: 999;
+  transform: translate(-50%, -50%) scale(1.1) rotate(-3deg);
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 82px;
+  height: 78px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  color: #ffffff;
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.48), 0 0 0 3px rgba(254, 240, 138, 0.85);
+}
+
+@keyframes dropPulse {
+  0%,
+  100% {
+    transform: scaleY(0.94);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scaleY(1.06);
+    opacity: 1;
+  }
+}
