@@ -1,7 +1,8 @@
 import React from 'react';
 import { LevelConfig, RuntimeState, TileType } from '../types';
-import { Lang, UI_TEXT } from '../i18n';
+import { Lang, LEVEL_I18N, UI_TEXT } from '../i18n';
 import { PokemonSprite } from './PokemonSprite';
+import { SkillEffect } from './SkillEffect';
 
 interface StageProps {
   level: LevelConfig;
@@ -12,6 +13,7 @@ interface StageProps {
 
 export const Stage: React.FC<StageProps> = ({ level, runtime, showGridCoords, lang }) => {
   const t = UI_TEXT[lang];
+  const lvText = LEVEL_I18N[lang][level.id];
   const tileMap = new Map<string, TileType>();
   level.tiles.forEach((t) => tileMap.set(`${t.x},${t.y}`, t.type));
 
@@ -28,7 +30,7 @@ export const Stage: React.FC<StageProps> = ({ level, runtime, showGridCoords, la
 
   return (
     <div
-      className="stage-container"
+      className={`stage-container ${runtime.actionAnim === 'skill' ? `stage-skill-shake skill-${level.pokemon}` : ''}`}
       style={{ background: level.theme.bgGradient }}
     >
       {/* Elemental Background Scenery */}
@@ -155,17 +157,16 @@ export const Stage: React.FC<StageProps> = ({ level, runtime, showGridCoords, la
           );
         })}
 
-        {/* Animated Skill Effect Overlay */}
+        {/* Anime-style Signature Move Effect Overlay */}
         {runtime.skillTarget && (
-          <div
-            className="skill-burst-overlay"
-            style={{
-              left: `${((runtime.skillTarget.x + 0.5) / level.cols) * 100}%`,
-              top: `${((runtime.skillTarget.y + 0.5) / level.rows) * 100}%`,
-            }}
-          >
-            <span>{level.skillEmoji}</span>
-          </div>
+          <SkillEffect
+            pokemon={level.pokemon}
+            from={runtime.pos}
+            to={runtime.skillTarget}
+            cols={level.cols}
+            rows={level.rows}
+            skillLabel={`${level.skillEmoji} ${lvText.skillName}!`}
+          />
         )}
 
         {/* Animated Pokémon Layer */}

@@ -445,7 +445,7 @@ export default function App() {
           message: skillMsg,
           activeBlockId: step.blockId,
         });
-        await sleep(780);
+        await sleep(1050);
       }
 
       // Check victory immediately upon reaching goal

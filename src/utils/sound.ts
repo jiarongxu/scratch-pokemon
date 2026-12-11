@@ -73,20 +73,23 @@ class SoundEngine {
   }
 
   playFire() {
-    this.playTone(220, 0.25, 'sawtooth', 0.1, 0, 480);
-    this.playTone(340, 0.22, 'triangle', 0.12, 0.06, 180);
+    this.playTone(180, 0.45, 'sawtooth', 0.12, 0, 560);
+    this.playTone(320, 0.38, 'triangle', 0.14, 0.08, 140);
+    this.playTone(520, 0.3, 'sawtooth', 0.09, 0.2, 220);
   }
 
   playElectric() {
-    this.playTone(880, 0.07, 'square', 0.08, 0, 1200);
-    this.playTone(660, 0.08, 'square', 0.08, 0.07, 1320);
-    this.playTone(990, 0.12, 'sawtooth', 0.09, 0.14, 540);
+    this.playTone(1100, 0.08, 'square', 0.09, 0, 1550);
+    this.playTone(720, 0.09, 'square', 0.09, 0.07, 1420);
+    this.playTone(1320, 0.11, 'sawtooth', 0.1, 0.15, 640);
+    this.playTone(980, 0.18, 'square', 0.09, 0.24, 1760);
+    this.playTone(440, 0.24, 'sawtooth', 0.08, 0.34, 220);
   }
 
   playSwift() {
-    const notes = [659.25, 783.99, 987.77, 1318.5];
+    const notes = [659.25, 783.99, 987.77, 1318.5, 1567.98, 2093];
     notes.forEach((n, i) => {
-      this.playTone(n, 0.12, 'triangle', 0.13, i * 0.055);
+      this.playTone(n, 0.16, 'triangle', 0.13, i * 0.055);
     });
   }
 
