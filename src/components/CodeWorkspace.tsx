@@ -25,6 +25,7 @@ interface CodeWorkspaceProps {
   onAddBlock: (type: BlockType) => void;
   onRemoveBlock: (id: string, parentId?: string) => void;
   onChangeCount: (id: string, delta: number, parentId?: string) => void;
+  onCycleJumpDir: (id: string, parentId?: string) => void;
   onMoveBlock: (
     blockId: string,
     fromParentId: string | null,
@@ -60,6 +61,7 @@ export const CodeWorkspace: React.FC<CodeWorkspaceProps> = ({
   onAddBlock,
   onRemoveBlock,
   onChangeCount,
+  onCycleJumpDir,
   onMoveBlock,
   onClearAll,
 }) => {
@@ -247,7 +249,17 @@ export const CodeWorkspace: React.FC<CodeWorkspaceProps> = ({
     const meta = getBlockMeta(block.type);
     const isActive = activeBlockId === block.id;
     const isBeingDragged = dragState?.active && dragState.block.id === block.id;
-    const isCountable = ['right', 'left', 'up', 'down', 'jump'].includes(block.type);
+    const isCountable = ['right', 'left', 'up', 'down'].includes(block.type);
+    const isJump = block.type === 'jump';
+    const jumpDir = block.dir ?? 'right';
+    const jumpArrowIcon =
+      jumpDir === 'right'
+        ? '→'
+        : jumpDir === 'left'
+        ? '←'
+        : jumpDir === 'up'
+        ? '↑'
+        : '↓';
 
     if (block.type === 'repeat') {
       const isSelected = selectedRepeatId === block.id;
@@ -355,7 +367,24 @@ export const CodeWorkspace: React.FC<CodeWorkspaceProps> = ({
         )}
 
         <div className="block-icon">{meta.icon}</div>
-        <div className="block-label">{meta.label}</div>
+        <div className="block-label">
+          {isJump ? t.jumpDirLabel[jumpDir] : meta.label}
+        </div>
+
+        {isJump && (
+          <button
+            type="button"
+            className="jump-dir-btn"
+            disabled={isRunning}
+            onClick={(e) => {
+              e.stopPropagation();
+              onCycleJumpDir(block.id, parentId);
+            }}
+            title={t.tapToTurn}
+          >
+            <span>{lang === 'zh' ? '2格' : '2×'} {jumpArrowIcon}</span>
+          </button>
+        )}
 
         {isCountable && (
           <div className="block-stepper">

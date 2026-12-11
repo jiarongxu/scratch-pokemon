@@ -104,6 +104,13 @@ export const UI_TEXT = {
       jump: '跳跃',
       repeat: '重复',
     },
+    jumpDirLabel: {
+      right: '向右跳',
+      left: '向左跳',
+      up: '向上跳',
+      down: '向下跳',
+    },
+    tapToTurn: '点击改方向',
     // Runtime messages
     msgEmpty: '请先在下方拼上积木，再点击运行哦！',
     msgGo: (name: string) => `${name}出发啦！`,
@@ -166,6 +173,13 @@ export const UI_TEXT = {
       jump: 'Jump',
       repeat: 'Repeat',
     },
+    jumpDirLabel: {
+      right: 'Jump →',
+      left: 'Jump ←',
+      up: 'Jump ↑',
+      down: 'Jump ↓',
+    },
+    tapToTurn: 'Tap to change direction',
     // Runtime messages
     msgEmpty: 'Tap some blocks below to build a program first!',
     msgGo: (name: string) => `${name}, let's go!`,

@@ -15,6 +15,7 @@ export interface CodeBlock {
   id: string;
   type: BlockType;
   count: number; // steps (1-9) or repeat count (2-5)
+  dir?: Direction; // explicit direction for 'jump'
   children?: CodeBlock[]; // only for 'repeat'
 }
 

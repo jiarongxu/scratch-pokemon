@@ -40,6 +40,7 @@ const nextId = () => `blk-${blockUid++}`;
 interface AtomicStep {
   blockId: string;
   type: Exclude<BlockType, 'repeat'>;
+  dir?: Direction;
 }
 
 function flattenBlocks(blocks: CodeBlock[]): AtomicStep[] {
@@ -52,14 +53,14 @@ function flattenBlocks(blocks: CodeBlock[]): AtomicStep[] {
           if (child.type === 'repeat') continue;
           const times = child.type === 'skill' ? 1 : child.count;
           for (let i = 0; i < times; i++) {
-            steps.push({ blockId: child.id, type: child.type });
+            steps.push({ blockId: child.id, type: child.type, dir: child.dir });
           }
         }
       }
     } else {
       const times = blk.type === 'skill' ? 1 : blk.count;
       for (let i = 0; i < times; i++) {
-        steps.push({ blockId: blk.id, type: blk.type });
+        steps.push({ blockId: blk.id, type: blk.type, dir: blk.dir });
       }
     }
   }
@@ -165,6 +166,8 @@ export default function App() {
     const newBlock: CodeBlock =
       type === 'repeat'
         ? { id: nextId(), type: 'repeat', count: 2, children: [] }
+        : type === 'jump'
+        ? { id: nextId(), type: 'jump', count: 1, dir: 'right' }
         : { id: nextId(), type, count: 1 };
 
     if (selectedRepeatId && type !== 'repeat') {
@@ -226,6 +229,28 @@ export default function App() {
       );
     } else {
       updateCurrentBlocks((prev) => prev.map(adjust));
+    }
+  };
+
+  const handleCycleJumpDir = (id: string, parentId?: string) => {
+    if (runtime.status === 'running') return;
+    sound.playSnap();
+    const order: Direction[] = ['right', 'up', 'left', 'down'];
+    const cycle = (b: CodeBlock): CodeBlock => {
+      if (b.id !== id) return b;
+      const cur = b.dir ?? 'right';
+      const next = order[(order.indexOf(cur) + 1) % order.length];
+      return { ...b, dir: next };
+    };
+
+    if (parentId) {
+      updateCurrentBlocks((prev) =>
+        prev.map((b) =>
+          b.id === parentId ? { ...b, children: (b.children ?? []).map(cycle) } : b
+        )
+      );
+    } else {
+      updateCurrentBlocks((prev) => prev.map(cycle));
     }
   };
 
@@ -397,8 +422,10 @@ export default function App() {
         });
         await sleep(720);
       } else if (step.type === 'jump') {
-        const dx = facing === 'right' ? 2 : facing === 'left' ? -2 : 0;
-        const dy = facing === 'down' ? 2 : facing === 'up' ? -2 : 0;
+        const jumpDir = step.dir ?? facing;
+        facing = jumpDir;
+        const dx = jumpDir === 'right' ? 2 : jumpDir === 'left' ? -2 : 0;
+        const dy = jumpDir === 'down' ? 2 : jumpDir === 'up' ? -2 : 0;
         const nx = pos.x + dx;
         const ny = pos.y + dy;
 
@@ -746,6 +773,7 @@ export default function App() {
         onAddBlock={handleAddBlock}
         onRemoveBlock={handleRemoveBlock}
         onChangeCount={handleChangeCount}
+        onCycleJumpDir={handleCycleJumpDir}
         onMoveBlock={handleMoveBlock}
         onClearAll={handleClearAll}
       />
