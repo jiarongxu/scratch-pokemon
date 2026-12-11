@@ -1,0 +1,1655 @@
+:root {
+  --bg-dark: #0f172a;
+  --panel-bg: #1e293b;
+  --panel-border: rgba(148, 163, 184, 0.2);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --radius-lg: 18px;
+  --radius-md: 14px;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg-dark);
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB',
+    'Rounded Mplus 1c', 'Segoe UI', sans-serif;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+  background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+}
+
+/* Top Bar */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: rgba(15, 23, 42, 0.92);
+  border-bottom: 1px solid var(--panel-border);
+  flex-shrink: 0;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #facc15, #f97316);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.35);
+}
+
+.brand-text h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.level-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.level-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 14px;
+  border: 2px solid rgba(148, 163, 184, 0.25);
+  background: rgba(30, 41, 59, 0.85);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease;
+  min-height: 44px;
+}
+
+.level-tab:active {
+  transform: scale(0.96);
+}
+
+.level-tab.is-active {
+  background: rgba(51, 65, 85, 0.95);
+}
+
+.level-tab-emoji {
+  font-size: 20px;
+}
+
+.level-tab-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.level-tab-num {
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.level-tab-stars {
+  display: flex;
+  gap: 2px;
+}
+
+.control-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 11px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(148, 163, 184, 0.28);
+  background: rgba(30, 41, 59, 0.9);
+  color: var(--text-main);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.icon-pill:active {
+  transform: scale(0.94);
+}
+
+.icon-pill.is-on {
+  background: #f59e0b;
+  border-color: #fde68a;
+  color: #1e293b;
+}
+
+.lang-toggle {
+  font-weight: 800;
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #bae6fd;
+}
+
+.run-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 16px;
+  border: none;
+  background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #15803d, 0 6px 16px rgba(34, 197, 94, 0.35);
+  transition: transform 0.1s ease;
+}
+
+.run-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #15803d;
+}
+
+.run-btn.is-stop {
+  background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%);
+  box-shadow: 0 4px 0 #991b1b, 0 6px 16px rgba(239, 68, 68, 0.35);
+}
+
+/* Mission Bar */
+.mission-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 16px;
+  background: rgba(30, 41, 59, 0.75);
+  border-bottom: 1px solid var(--panel-border);
+  flex-shrink: 0;
+}
+
+.mission-badge {
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #0f172a;
+  white-space: nowrap;
+}
+
+.mission-text {
+  margin: 0;
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.total-stars-pill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.75);
+  font-size: 13px;
+  font-weight: 700;
+  color: #fde68a;
+}
+
+/* Hint Drawer */
+.hint-drawer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 18px;
+  background: linear-gradient(90deg, #fef3c7, #fde68a);
+  color: #78350f;
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.hint-drawer button {
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: none;
+  background: #d97706;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Stage Area */
+.stage-wrapper {
+  flex: 1;
+  min-height: 0;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stage-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: 980px;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.stage-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.stage-toast {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.stage-toast.status-failed {
+  background: rgba(185, 28, 28, 0.94);
+  border-color: #fca5a5;
+}
+
+.stage-toast.status-won {
+  background: rgba(21, 128, 61, 0.94);
+  border-color: #86efac;
+}
+
+.stage-board-slot {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  container-type: size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stage-grid {
+  position: relative;
+  display: grid;
+  width: min(100cqw, calc(100cqh * var(--cols, 8) / var(--rows, 5)));
+  height: min(100cqh, calc(100cqw * var(--rows, 5) / var(--cols, 8)));
+  gap: 6px;
+}
+
+.stage-cell {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s ease, transform 0.25s ease;
+}
+
+.cell-coord {
+  position: absolute;
+  top: 3px;
+  left: 5px;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.55);
+  font-weight: 600;
+}
+
+.tile-obstacle {
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.obstacle-volcano,
+.obstacle-coil,
+.obstacle-bush {
+  font-size: 32px;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.35));
+}
+
+.tile-hazard {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(250, 204, 21, 0.26),
+    rgba(250, 204, 21, 0.26) 8px,
+    rgba(15, 23, 42, 0.55) 8px,
+    rgba(15, 23, 42, 0.55) 16px
+  );
+  border-color: #facc15 !important;
+}
+
+.tile-hazard-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+}
+
+.hazard-bolt {
+  font-size: 24px;
+  animation: pulseGlow 1.1s infinite;
+}
+
+.hazard-label,
+.mini-tag {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.8);
+  color: #fef08a;
+}
+
+.tile-ice {
+  background: rgba(125, 211, 252, 0.42);
+  border-color: #bae6fd !important;
+}
+
+.tile-ice.is-resolved {
+  background: rgba(254, 240, 138, 0.16);
+  border-color: rgba(251, 146, 60, 0.35) !important;
+}
+
+.tile-ice-visual {
+  font-size: 34px;
+  filter: drop-shadow(0 0 8px #38bdf8);
+}
+
+.tile-melted {
+  font-size: 20px;
+  opacity: 0.7;
+}
+
+.tile-battery {
+  background: rgba(30, 41, 59, 0.7);
+  border-color: #38bdf8 !important;
+}
+
+.tile-battery-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 28px;
+}
+
+.tile-battery-visual.charged {
+  filter: drop-shadow(0 0 12px #4ade80);
+}
+
+.tile-gate {
+  background: rgba(239, 68, 68, 0.24);
+  border-color: #f87171 !important;
+}
+
+.tile-gate.gate-open {
+  background: rgba(74, 222, 128, 0.16);
+  border-color: rgba(74, 222, 128, 0.45) !important;
+}
+
+.tile-gate-locked {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.laser-bar {
+  width: 78%;
+  height: 5px;
+  border-radius: 999px;
+  background: #ef4444;
+  box-shadow: 0 0 10px #ef4444;
+  animation: pulseGlow 0.9s infinite;
+}
+
+.tile-gate-open {
+  font-size: 22px;
+  opacity: 0.85;
+}
+
+.tile-crystal {
+  background: rgba(168, 85, 247, 0.28);
+  border-color: #d8b4fe !important;
+}
+
+.tile-crystal.is-resolved {
+  background: linear-gradient(135deg, rgba(251, 113, 133, 0.35), rgba(250, 204, 21, 0.35));
+  border-color: #fde68a !important;
+}
+
+.tile-crystal-locked {
+  font-size: 32px;
+  animation: floatBob 2s ease-in-out infinite;
+}
+
+.tile-crystal-bridge {
+  font-size: 28px;
+}
+
+.tile-star {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  font-size: 28px;
+  animation: floatBob 1.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.8));
+}
+
+.goal-pokeball {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68%;
+  height: 68%;
+  max-width: 52px;
+  max-height: 52px;
+  animation: floatBob 2.2s ease-in-out infinite;
+}
+
+.pokeball-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Pokemon Actor Layer */
+.pokemon-actor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  pointer-events: none;
+  transition: transform 0.7s linear;
+}
+
+.pokemon-sprite {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.walk-dust {
+  position: absolute;
+  bottom: 4px;
+  left: 6px;
+  display: flex;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.dust-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  animation: dustPuff 0.34s ease-out infinite;
+}
+
+.dust-2 {
+  width: 6px;
+  height: 6px;
+  animation-delay: 0.14s;
+}
+
+/* Articulated limb transform origins */
+.pokemon-sprite .poke-body-group {
+  transform-origin: 55px 86px;
+}
+
+.pokemon-sprite .limb-leg-front {
+  transform-origin: 48px 78px;
+}
+
+.pokemon-sprite .limb-leg-back {
+  transform-origin: 62px 78px;
+}
+
+.pokemon-sprite .limb-arm-front {
+  transform-origin: 50px 60px;
+}
+
+.pokemon-sprite .limb-arm-back {
+  transform-origin: 66px 60px;
+}
+
+.pokemon-sprite .limb-tail {
+  transform-origin: 40px 72px;
+}
+
+.pokemon-sprite .limb-head {
+  transform-origin: 56px 46px;
+}
+
+.pokemon-sprite.anim-idle .poke-body-group {
+  animation: idleBreathe 2.2s ease-in-out infinite;
+}
+
+.pokemon-sprite.anim-idle .limb-tail {
+  animation: tailIdleWag 2s ease-in-out infinite;
+}
+
+/* Lively continuous walking cycle across consecutive steps */
+.pokemon-sprite.anim-walk .poke-body-group {
+  animation: walkBodyBob 0.56s ease-in-out infinite;
+}
+
+.pokemon-sprite.anim-walk .limb-leg-front {
+  animation: legStrideFront 0.56s ease-in-out infinite;
+}
+
+.pokemon-sprite.anim-walk .limb-leg-back {
+  animation: legStrideBack 0.56s ease-in-out infinite;
+}
+
+.pokemon-sprite.anim-walk .limb-arm-front {
+  animation: armSwingFront 0.56s ease-in-out infinite;
+}
+
+.pokemon-sprite.anim-walk .limb-arm-back {
+  animation: armSwingBack 0.56s ease-in-out infinite;
+}
+
+.pokemon-sprite.anim-walk .limb-tail {
+  animation: tailWalkWag 0.56s ease-in-out infinite;
+}
+
+.pokemon-sprite.anim-walk .limb-head {
+  animation: headNod 0.56s ease-in-out infinite;
+}
+
+.pokemon-sprite.anim-jump svg {
+  animation: jumpArc 0.7s cubic-bezier(0.25, 0.8, 0.5, 1);
+}
+
+.pokemon-sprite.anim-jump .limb-leg-front,
+.pokemon-sprite.anim-jump .limb-leg-back {
+  transform: translateY(-6px) rotate(-18deg);
+}
+
+.pokemon-sprite.anim-skill svg {
+  animation: skillPulse 0.55s ease-in-out;
+}
+
+.pokemon-sprite.anim-bonk svg {
+  animation: bonkShake 0.4s ease-in-out;
+}
+
+.pokemon-sprite.anim-win svg {
+  animation: winJump 0.65s ease-in-out infinite;
+}
+
+/* 3D Image Sprite (Charmander template) with expressive squash-and-stretch animations */
+.sprite-ground-shadow {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 62%;
+  height: 11px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.32);
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+.walk-dust-right {
+  left: auto;
+  right: 4px;
+}
+
+.sprite-img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: 50% 90%;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.32));
+  pointer-events: none;
+}
+
+.is-image-sprite.anim-idle .sprite-img {
+  animation: spriteIdleBreathe 2.1s ease-in-out infinite;
+}
+
+.is-image-sprite.anim-walk .sprite-img {
+  animation: spriteWaddleWalk 0.7s ease-in-out infinite;
+}
+
+.is-image-sprite.anim-walk .sprite-ground-shadow {
+  animation: shadowPulse 0.7s ease-in-out infinite;
+}
+
+.is-image-sprite.anim-jump .sprite-img {
+  animation: spriteJumpArc 0.7s cubic-bezier(0.25, 0.85, 0.45, 1);
+}
+
+.is-image-sprite.anim-skill .sprite-img {
+  animation: spriteSkillBurst 0.55s ease-in-out;
+  filter: drop-shadow(0 0 16px #f97316) drop-shadow(0 0 6px #facc15);
+}
+
+.is-image-sprite.anim-bonk .sprite-img {
+  animation: bonkShake 0.4s ease-in-out;
+}
+
+.is-image-sprite.anim-win .sprite-img {
+  animation: spriteWinDance 0.65s ease-in-out infinite;
+  filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.85));
+}
+
+/* Layered Ear Rig (Pikachu & Eevee: independent animated ears + smooth walking body) */
+.ear-rig-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 90%;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.32));
+  pointer-events: none;
+}
+
+.rig-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.rig-body {
+  z-index: 2;
+}
+
+.pikachu-ear-left {
+  z-index: 1;
+  transform-origin: 27.2% 23.8%;
+}
+
+.pikachu-ear-right {
+  z-index: 1;
+  transform-origin: 52.6% 23.8%;
+}
+
+.eevee-ear-left {
+  z-index: 1;
+  transform-origin: 26.2% 38.2%;
+}
+
+.eevee-ear-right {
+  z-index: 1;
+  transform-origin: 53.8% 43.4%;
+}
+
+.is-ear-rig.anim-idle .ear-rig-container {
+  animation: spriteIdleBreathe 2.1s ease-in-out infinite;
+}
+
+.is-ear-rig.anim-idle .pikachu-ear-left,
+.is-ear-rig.anim-idle .eevee-ear-left {
+  animation: pikachuEarIdleL 3.2s ease-in-out infinite;
+}
+
+.is-ear-rig.anim-idle .pikachu-ear-right,
+.is-ear-rig.anim-idle .eevee-ear-right {
+  animation: pikachuEarIdleR 3.2s ease-in-out infinite;
+}
+
+.is-ear-rig.anim-walk .ear-rig-container {
+  animation: spriteWaddleWalk 0.7s ease-in-out infinite;
+}
+
+.is-ear-rig.anim-walk .pikachu-ear-left,
+.is-ear-rig.anim-walk .eevee-ear-left {
+  animation: pikachuEarWalkL 0.7s ease-in-out infinite;
+}
+
+.is-ear-rig.anim-walk .pikachu-ear-right,
+.is-ear-rig.anim-walk .eevee-ear-right {
+  animation: pikachuEarWalkR 0.7s ease-in-out infinite;
+}
+
+.is-ear-rig.anim-jump .ear-rig-container {
+  animation: spriteJumpArc 0.7s cubic-bezier(0.25, 0.85, 0.45, 1);
+}
+
+.is-ear-rig.anim-jump .pikachu-ear-left,
+.is-ear-rig.anim-jump .eevee-ear-left {
+  animation: pikachuEarJumpL 0.7s ease-in-out;
+}
+
+.is-ear-rig.anim-jump .pikachu-ear-right,
+.is-ear-rig.anim-jump .eevee-ear-right {
+  animation: pikachuEarJumpR 0.7s ease-in-out;
+}
+
+.is-pikachu-rig.anim-skill .ear-rig-container {
+  animation: spriteSkillBurst 0.55s ease-in-out;
+  filter: drop-shadow(0 0 16px #38bdf8) drop-shadow(0 0 8px #facc15);
+}
+
+.is-eevee-rig.anim-skill .ear-rig-container {
+  animation: spriteSkillBurst 0.55s ease-in-out;
+  filter: drop-shadow(0 0 16px #c084fc) drop-shadow(0 0 8px #fde047);
+}
+
+.is-ear-rig.anim-skill .pikachu-ear-left,
+.is-ear-rig.anim-skill .eevee-ear-left {
+  animation: pikachuEarWalkL 0.25s ease-in-out infinite;
+}
+
+.is-ear-rig.anim-skill .pikachu-ear-right,
+.is-ear-rig.anim-skill .eevee-ear-right {
+  animation: pikachuEarWalkR 0.25s ease-in-out infinite;
+}
+
+.is-ear-rig.anim-bonk .ear-rig-container {
+  animation: bonkShake 0.4s ease-in-out;
+}
+
+.is-ear-rig.anim-win .ear-rig-container {
+  animation: spriteWinDance 0.65s ease-in-out infinite;
+  filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.85));
+}
+
+.is-ear-rig.anim-win .pikachu-ear-left,
+.is-ear-rig.anim-win .eevee-ear-left {
+  animation: pikachuEarWalkL 0.4s ease-in-out infinite;
+}
+
+.is-ear-rig.anim-win .pikachu-ear-right,
+.is-ear-rig.anim-win .eevee-ear-right {
+  animation: pikachuEarWalkR 0.4s ease-in-out infinite;
+}
+
+.skill-burst-overlay {
+  position: absolute;
+  z-index: 25;
+  transform: translate(-50%, -50%);
+  font-size: 46px;
+  pointer-events: none;
+  animation: burstPop 0.55s ease-out forwards;
+}
+
+/* Coding Dock (Bottom ScratchJr Panel) */
+.coding-dock {
+  flex-shrink: 0;
+  background: rgba(15, 23, 42, 0.96);
+  border-top: 2px solid rgba(148, 163, 184, 0.25);
+  padding: 10px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.palette-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.palette-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #cbd5e1;
+  white-space: nowrap;
+}
+
+.palette-blocks {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.palette-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 50px;
+  padding: 0 14px;
+  border-radius: 15px;
+  border: none;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.3);
+  transition: transform 0.1s ease, opacity 0.15s ease;
+  touch-action: manipulation;
+}
+
+.palette-btn:active:not(:disabled) {
+  transform: translateY(2px) scale(0.97);
+}
+
+.palette-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.palette-icon {
+  display: flex;
+  align-items: center;
+}
+
+.emoji-icon {
+  font-size: 21px;
+  line-height: 1;
+}
+
+/* Block Colors */
+.block-motion {
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+}
+
+.block-jump {
+  background: linear-gradient(180deg, #06b6d4 0%, #0891b2 100%);
+}
+
+.block-skill-charmander {
+  background: linear-gradient(180deg, #f97316 0%, #ea580c 100%);
+}
+
+.block-skill-pikachu {
+  background: linear-gradient(180deg, #eab308 0%, #ca8a04 100%);
+  color: #1e293b !important;
+}
+
+.block-skill-eevee {
+  background: linear-gradient(180deg, #a855f7 0%, #7e22ce 100%);
+}
+
+.block-control {
+  background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+}
+
+.palette-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.exit-repeat-btn {
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: none;
+  background: #10b981;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.clear-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 44px;
+  padding: 0 13px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(248, 113, 113, 0.4);
+  background: rgba(127, 29, 29, 0.35);
+  color: #fecaca;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.clear-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Horizontal ScratchJr Script Strip */
+.script-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 98px;
+  padding: 10px 12px;
+  border-radius: 18px;
+  background: rgba(30, 41, 59, 0.85);
+  border: 2px dashed rgba(148, 163, 184, 0.3);
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.script-strip.strip-active {
+  border-color: rgba(56, 189, 248, 0.55);
+}
+
+.start-hat-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 68px;
+  height: 76px;
+  border-radius: 26px 14px 14px 26px;
+  background: linear-gradient(180deg, #facc15 0%, #eab308 100%);
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 900;
+  flex-shrink: 0;
+  box-shadow: 0 4px 0 #a16207;
+}
+
+.empty-script-hint {
+  color: #94a3b8;
+  font-size: 15px;
+  font-weight: 600;
+  padding-left: 8px;
+}
+
+.script-blocks-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.program-block {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 76px;
+  height: 78px;
+  padding: 6px 8px;
+  border-radius: 16px;
+  color: #ffffff;
+  flex-shrink: 0;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.program-block.is-running {
+  transform: scale(1.09) translateY(-4px);
+  box-shadow: 0 0 0 3px #fef08a, 0 8px 20px rgba(250, 204, 21, 0.5);
+  z-index: 5;
+}
+
+.block-delete-btn {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 2px solid #0f172a;
+  background: #ef4444;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+}
+
+.block-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.block-label {
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.block-stepper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(15, 23, 42, 0.35);
+  border-radius: 999px;
+  padding: 1px 4px;
+}
+
+.stepper-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stepper-btn:disabled {
+  opacity: 0.35;
+}
+
+.stepper-val {
+  min-width: 14px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+/* Repeat Loop Container */
+.repeat-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 10px 8px;
+  border-radius: 18px;
+  background: rgba(245, 158, 11, 0.22);
+  border: 2.5px solid #f59e0b;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.repeat-container.is-selected {
+  background: rgba(245, 158, 11, 0.34);
+  box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.65);
+}
+
+.repeat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.repeat-title {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 900;
+  color: #fef08a;
+}
+
+.count-pill {
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: none;
+  background: #f59e0b;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.repeat-children {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 78px;
+}
+
+.repeat-placeholder {
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fde68a;
+  white-space: nowrap;
+}
+
+/* Victory Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.victory-card {
+  width: 100%;
+  max-width: 430px;
+  background: linear-gradient(180deg, #ffffff 0%, #fef9c3 100%);
+  color: #1e293b;
+  border-radius: 28px;
+  padding: 28px 24px;
+  text-align: center;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+  animation: modalPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.victory-pokemon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+
+.victory-card h2 {
+  margin: 0 0 6px;
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.victory-sub {
+  margin: 0 0 16px;
+  font-size: 15px;
+  color: #475569;
+  font-weight: 600;
+}
+
+.victory-stars {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.star-earned {
+  animation: burstPop 0.45s ease-out;
+}
+
+.victory-tip {
+  margin: 0 0 22px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #b45309;
+}
+
+.victory-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.btn-primary,
+.btn-secondary {
+  height: 48px;
+  padding: 0 20px;
+  border-radius: 16px;
+  border: none;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 0 #15803d;
+}
+
+.btn-secondary {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+/* Animations */
+@keyframes idleBreathe {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+  50% {
+    transform: translateY(-2.5px) scaleY(1.025);
+  }
+}
+
+@keyframes walkBodyBob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(2deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(-1deg);
+  }
+}
+
+@keyframes legStrideFront {
+  0%,
+  100% {
+    transform: rotate(-28deg) translateY(-3px);
+  }
+  50% {
+    transform: rotate(24deg) translateY(1px);
+  }
+}
+
+@keyframes legStrideBack {
+  0%,
+  100% {
+    transform: rotate(24deg) translateY(1px);
+  }
+  50% {
+    transform: rotate(-28deg) translateY(-3px);
+  }
+}
+
+@keyframes armSwingFront {
+  0%,
+  100% {
+    transform: rotate(22deg);
+  }
+  50% {
+    transform: rotate(-20deg);
+  }
+}
+
+@keyframes armSwingBack {
+  0%,
+  100% {
+    transform: rotate(-20deg);
+  }
+  50% {
+    transform: rotate(22deg);
+  }
+}
+
+@keyframes tailIdleWag {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes tailWalkWag {
+  0%,
+  100% {
+    transform: rotate(-14deg);
+  }
+  50% {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes headNod {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes dustPuff {
+  0% {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-14px, -6px) scale(1.4);
+    opacity: 0;
+  }
+}
+
+@keyframes spriteIdleBreathe {
+  0%,
+  100% {
+    transform: scaleX(1) scaleY(1) translateY(0);
+  }
+  50% {
+    transform: scaleX(1.03) scaleY(0.97) translateY(1px);
+  }
+}
+
+@keyframes spriteWaddleWalk {
+  0% {
+    transform: translateY(0) rotate(-3deg) scaleY(0.98);
+  }
+  25% {
+    transform: translateY(-4.5px) rotate(-1deg) scaleY(1.01);
+  }
+  50% {
+    transform: translateY(0) rotate(3deg) scaleY(0.98);
+  }
+  75% {
+    transform: translateY(-4.5px) rotate(1deg) scaleY(1.01);
+  }
+  100% {
+    transform: translateY(0) rotate(-3deg) scaleY(0.98);
+  }
+}
+
+@keyframes shadowPulse {
+  0%,
+  50%,
+  100% {
+    transform: translateX(-50%) scale(1);
+    opacity: 0.32;
+  }
+  25%,
+  75% {
+    transform: translateX(-50%) scale(0.9);
+    opacity: 0.24;
+  }
+}
+
+@keyframes spriteJumpArc {
+  0% {
+    transform: translateY(0) scaleX(1.12) scaleY(0.86);
+  }
+  35% {
+    transform: translateY(-42px) rotate(-12deg) scaleX(0.94) scaleY(1.1);
+  }
+  75% {
+    transform: translateY(-10px) rotate(6deg) scaleX(1) scaleY(1);
+  }
+  100% {
+    transform: translateY(0) scaleX(1.08) scaleY(0.92);
+  }
+}
+
+@keyframes spriteSkillBurst {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  30% {
+    transform: scale(1.18) rotate(8deg) translateY(-4px);
+  }
+  65% {
+    transform: scale(1.24) rotate(-10deg) translateX(-6px);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes spriteWinDance {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-7deg) scale(1.04);
+  }
+  50% {
+    transform: translateY(-14px) rotate(7deg) scale(1.08);
+  }
+}
+
+@keyframes pikachuEarIdleL {
+  0%,
+  75%,
+  100% {
+    transform: rotate(0deg);
+  }
+  84% {
+    transform: rotate(-8deg);
+  }
+  92% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes pikachuEarIdleR {
+  0%,
+  75%,
+  100% {
+    transform: rotate(0deg);
+  }
+  84% {
+    transform: rotate(7deg);
+  }
+  92% {
+    transform: rotate(-3deg);
+  }
+}
+
+@keyframes pikachuEarWalkL {
+  0%,
+  100% {
+    transform: rotate(-11deg);
+  }
+  25% {
+    transform: rotate(7deg);
+  }
+  50% {
+    transform: rotate(-8deg);
+  }
+  75% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes pikachuEarWalkR {
+  0%,
+  100% {
+    transform: rotate(10deg);
+  }
+  25% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(11deg);
+  }
+  75% {
+    transform: rotate(-7deg);
+  }
+}
+
+@keyframes pikachuEarJumpL {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  40% {
+    transform: rotate(-16deg);
+  }
+}
+
+@keyframes pikachuEarJumpR {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  40% {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes jumpArc {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  45% {
+    transform: translateY(-38px) scale(1.12);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes skillPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.22);
+  }
+}
+
+@keyframes bonkShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-8px);
+  }
+  75% {
+    transform: translateX(8px);
+  }
+}
+
+@keyframes winJump {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(4deg);
+  }
+}
+
+@keyframes floatBob {
+  0%,
+  100% {
+    transform: translateY(2px);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes burstPop {
+  0% {
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 0;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.25);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes modalPop {
+  0% {
+    transform: scale(0.82);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.flame-flicker {
+  transform-origin: 18px 36px;
+  animation: pulseGlow 0.6s ease-in-out infinite;
+}
+
+.flame-burst {
+  transform-origin: 18px 36px;
+  animation: skillPulse 0.4s ease-in-out infinite;
+}
+
+/* Responsive adjustments for smaller iPad / portrait */
+@media (max-width: 900px) {
+  .brand-sub,
+  .pill-text {
+    display: none;
+  }
+  .top-bar {
+    padding: 8px 10px;
+  }
+  .level-tab {
+    padding: 5px 8px;
+  }
+}

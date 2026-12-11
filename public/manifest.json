@@ -1,0 +1,11 @@
+{
+  "name": "宝可梦编程乐园",
+  "short_name": "宝可梦编程",
+  "description": "专为 iPad 打造的宝可梦主题少儿图形化编程乐园",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#1e293b",
+  "theme_color": "#ff6b35",
+  "icons": []
+}
